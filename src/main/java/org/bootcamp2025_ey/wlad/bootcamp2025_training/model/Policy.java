@@ -2,6 +2,9 @@ package org.bootcamp2025_ey.wlad.bootcamp2025_training.model;
 
 import jakarta.persistence.*;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 @Entity
 public class Policy extends BaseEntity {
 
@@ -10,6 +13,10 @@ public class Policy extends BaseEntity {
     @ManyToOne
     @JoinColumn(name = "insured_id")
     private Insured insured;
+
+    @OneToMany(mappedBy = "policy", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Coverage> coverages = new LinkedHashSet<>();
+
 
     public String getPolicyNumber() {
         return policyNumber;
